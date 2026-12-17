@@ -31,6 +31,8 @@ The plan is a standalone C++20 static library, `papr-core`, built with CMake and
 
 ## Open questions
 
+[When does a double bond deter cheating?](docs/equilibrium.md)
+
 - **Incentives.** Under what assumptions would a bond twice the price deter cheating? The analysis must account for verification costs, the chance of detecting fraud and the cost of locking funds.
 - **Enforcement.** What evidence can the payment channel evaluate if the parties disagree about delivery or one party goes silent?
 - **Privacy.** How can someone prove a history of completed work without revealing counterparties or prices? How can a verifier detect transferred or fabricated histories?
