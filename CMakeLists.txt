@@ -1,0 +1,17 @@
+cmake_minimum_required(VERSION 3.20)
+project(papr LANGUAGES CXX)
+find_package(OpenSSL 3 REQUIRED COMPONENTS Crypto)
+
+add_library(papr-core STATIC src/crypto.cpp src/proof.cpp src/encoding.cpp)
+target_include_directories(papr-core PUBLIC include)
+target_compile_features(papr-core PUBLIC cxx_std_20)
+target_link_libraries(papr-core PRIVATE OpenSSL::Crypto)
+
+include(CTest)
+if(BUILD_TESTING)
+    add_executable(papr_tests tests/test_proof.cpp)
+    target_link_libraries(papr_tests PRIVATE papr-core)
+    foreach(case vector changed truncated deal empty encoding malformed)
+        add_test(NAME proof.${case} COMMAND papr_tests ${case})
+    endforeach()
+endif()

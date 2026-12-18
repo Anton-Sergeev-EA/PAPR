@@ -4,7 +4,15 @@
 
 PAPR est une proposition de protocole permettant à deux parties qui ne se font pas confiance d’échanger le résultat d’un travail contre paiement. L’objectif est de rendre la fraude non rentable sans faire appel à un arbitre.
 
-**En conception. Le dépôt contient uniquement la présentation et la licence. Il n’existe encore ni implémentation ni canal de paiement.**
+**Prototype C++20. Seuls l’engagement sur le résultat et sa vérification à la révélation sont disponibles. Aucun paiement.**
+
+[`commit()` · `reveal()`](include/papr/papr.hpp) · CMake ≥ 3.20 · Ninja · OpenSSL 3 (libcrypto)
+
+```sh
+cmake -S . -B build -G Ninja
+cmake --build build
+ctest --test-dir build --output-on-failure
+```
 
 ## Déroulement d’une commande
 
