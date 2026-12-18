@@ -25,3 +25,5 @@ can replace both the commitment and the result, the check can succeed.
 The digest is deterministic and may reveal guesses about predictable inputs.
 Verification requires the complete payload and says nothing about quality,
 execution, availability or payment.
+
+See the [threat model](threat-model.md) for trust assumptions and residual risks.

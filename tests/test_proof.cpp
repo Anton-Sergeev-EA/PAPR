@@ -18,6 +18,15 @@ bool check(std::string_view name) {
                                              0xcc, 0x3f, 0x2c, 0x72, 0x10, 0x12, 0xc9, 0x83}};
         return value == expected && papr::reveal(deal, expected, data);
     }
+    if (name == "replacement") {
+        data[0] ^= 1;
+        const auto replacement = papr::commit(deal, data);
+        return !papr::reveal(deal, value, data) && papr::reveal(deal, replacement, data);
+    }
+    if (name == "replay") {
+        // A stateless comparison cannot consume a deal or prevent duplicate settlement.
+        return papr::reveal(deal, value, data) && papr::reveal(deal, value, data);
+    }
     if (name == "changed") {
         data[1] ^= 1;
         return !papr::reveal(deal, value, data);
