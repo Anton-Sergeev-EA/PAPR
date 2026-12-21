@@ -47,3 +47,10 @@ cases exercise rejection. The replacement and replay cases deliberately
 expect a successful comparison when the caller trusts a replacement or
 repeats a valid input. These outcomes explain why a successful comparison
 must never authorize a payout on its own. A backend error is inconclusive.
+
+## Stateful verification
+
+The replacement and replay observations above describe the stateless API.
+The [local verification state machine](deal-states.md) pins the initial
+commitment and accepts only one matching delivery per instance. It cannot
+authenticate the initial input or coordinate multiple instances.

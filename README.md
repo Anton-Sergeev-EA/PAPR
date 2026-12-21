@@ -39,6 +39,8 @@ The plan is a standalone C++20 static library, `papr-core`, built with CMake and
 
 ## Open questions
 
+[Local verification states and deadlines](docs/deal-states.md)
+
 [When does a double bond deter cheating?](docs/equilibrium.md)
 
 - **Incentives.** Under what assumptions would a bond twice the price deter cheating? The analysis must account for verification costs, the chance of detecting fraud and the cost of locking funds.
