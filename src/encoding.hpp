@@ -1,9 +1,9 @@
 #pragma once
 #include "papr/types.hpp"
-#include <optional>
 
 namespace papr::detail {
-using Record = std::array<std::uint8_t, 34>;
-Record encode(const Commitment &value);
-std::optional<Commitment> decode(Bytes record);
+inline constexpr std::uint8_t commitment_tag = 0x01;
+inline constexpr std::uint8_t digest_length = 0x20;
+static_assert(Commitment{}.digest.size() == digest_length);
+static_assert(Commitment::Record{}.size() == 2 + digest_length);
 } // namespace papr::detail

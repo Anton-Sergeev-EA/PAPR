@@ -15,7 +15,7 @@ bool matches(const papr::DealId& id, papr::Bytes original, papr::Bytes delivered
 
 The digest is SHA-256 over the concatenation of the ASCII bytes of
 `PAPR/result/v1` (no terminator), the raw deal ID and the raw result.
-The internal TLV record is exactly 34 bytes: tag 0x01, length 0x20, then
+The [public TLV record](wire-format.md) is exactly 34 bytes: tag 0x01, length 0x20, then
 the 32 digest bytes. The deal ID travels separately. No trailing bytes
 are accepted. This record is only a commitment, not a signed attestation.
 

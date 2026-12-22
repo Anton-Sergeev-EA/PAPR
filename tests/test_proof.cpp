@@ -1,4 +1,3 @@
-#include "../src/encoding.hpp"
 #include "papr/papr.hpp"
 #include <numeric>
 #include <string_view>
@@ -39,24 +38,23 @@ bool check(std::string_view name) {
     }
     if (name == "empty")
         return papr::reveal(deal, papr::commit(deal, {}), {}) && !papr::reveal(deal, value, {});
-    auto record = papr::detail::encode(value);
+    auto record = value.encode();
     if (name == "encoding")
-        return record[0] == 1 && record[1] == 32 && papr::detail::decode(record) == value;
+        return record[0] == 1 && record[1] == 32 && papr::Commitment::decode(record) == value;
     if (name == "malformed") {
-        using papr::detail::decode;
         for (std::size_t n = 0; n < record.size(); ++n)
-            if (decode(papr::Bytes(record).first(n)))
+            if (papr::Commitment::decode(papr::Bytes(record).first(n)))
                 return false;
         std::vector<std::uint8_t> extra(record.begin(), record.end());
         extra.push_back(0);
-        if (decode(extra))
+        if (papr::Commitment::decode(extra))
             return false;
         record[0] = 2;
-        if (decode(record))
+        if (papr::Commitment::decode(record))
             return false;
         record[0] = 1;
         record[1] = 31;
-        return !decode(record);
+        return !papr::Commitment::decode(record);
     }
     return false;
 }
