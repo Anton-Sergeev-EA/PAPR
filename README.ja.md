@@ -4,9 +4,9 @@
 
 PAPR は、互いに信頼関係のない二者が成果物と代金を交換するためのプロトコル案です。第三者の裁定なしに、不正をしても経済的に割に合わない仕組みを目指します。
 
-**C++20 の試作版です。成果物のコミットメントと開示時の照合のみ実装済みです。決済は未対応です。**
+**C++20 の試作版です。エスクローをローカルでシミュレートします。実際の決済は行いません。**
 
-[`commit()` · `reveal()`](include/papr/papr.hpp) · CMake ≥ 3.20 · Ninja · OpenSSL 3 (libcrypto)
+[`commit()` · `reveal()`](include/papr/papr.hpp) · [`bond()` · `settle()`](docs/escrow.md) · CMake ≥ 3.20 · Ninja · OpenSSL 3 (libcrypto)
 
 ```sh
 cmake -S . -B build -G Ninja

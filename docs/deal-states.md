@@ -14,7 +14,7 @@ papr::RevealStatus receive(papr::Deal& active, papr::Bytes complete_payload) {
 
 Use a local monotonic clock for both deadline and complete arrival time.
 Never accept a peer's timestamp. The cutoff is exclusive. State changes
-only on calls to reveal, so reading state alone does not trigger expiration.
+on reveal or when [settlement](escrow.md) expires a bonded deal. Reading state alone does not trigger expiration.
 
 | Current state | Event | Return value | Next state |
 | --- | --- | --- | --- |

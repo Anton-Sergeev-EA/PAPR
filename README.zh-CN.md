@@ -4,9 +4,9 @@
 
 PAPR 是一项协议提案，旨在让互不信任的双方交换工作成果和报酬。其目标是让作弊在经济上得不偿失，无需第三方裁决。
 
-**C++20 原型。目前仅支持生成结果承诺和在披露时核验结果，暂不支持支付。**
+**C++20 原型，支持本地模拟资金托管，不涉及真实支付。**
 
-[`commit()` · `reveal()`](include/papr/papr.hpp) · CMake ≥ 3.20 · Ninja · OpenSSL 3 (libcrypto)
+[`commit()` · `reveal()`](include/papr/papr.hpp) · [`bond()` · `settle()`](docs/escrow.md) · CMake ≥ 3.20 · Ninja · OpenSSL 3 (libcrypto)
 
 ```sh
 cmake -S . -B build -G Ninja

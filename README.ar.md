@@ -4,9 +4,9 @@
 
 بروتوكول PAPR مقترح لتبادل نتائج العمل مقابل الدفع بين طرفين لا يثق أحدهما بالآخر. يهدف إلى جعل الغش غير مجدٍ اقتصاديًا دون الحاجة إلى طرف ثالث للفصل في جودة العمل.
 
-**نموذج أولي بلغة C++20 يدعم فقط الالتزام بالنتيجة والتحقق منها عند الكشف. لا يدعم المدفوعات.**
+**نموذج أولي بلغة C++20 يحاكي الضمان محليًا دون مدفوعات حقيقية.**
 
-[`commit()` · `reveal()`](include/papr/papr.hpp) · CMake ≥ 3.20 · Ninja · OpenSSL 3 (libcrypto)
+[`commit()` · `reveal()`](include/papr/papr.hpp) · [`bond()` · `settle()`](docs/escrow.md) · CMake ≥ 3.20 · Ninja · OpenSSL 3 (libcrypto)
 
 ```sh
 cmake -S . -B build -G Ninja
