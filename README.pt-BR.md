@@ -6,7 +6,7 @@ PAPR é uma proposta de protocolo para trocar o resultado de um trabalho por pag
 
 **Protótipo em C++20 com simulação local de custódia. Sem pagamentos reais.**
 
-[`commit()` · `reveal()`](include/papr/papr.hpp) · [`bond()` · `settle()`](docs/escrow.md) · CMake ≥ 3.20 · Ninja · OpenSSL 3 (libcrypto)
+[`commit()` · `reveal()`](include/papr/papr.hpp) · [`bond()` · `settle()`](docs/escrow.md) · [`Receipt::issue()` · `verify_chain()`](docs/receipts.md) · CMake ≥ 3.20 · Ninja · OpenSSL 3 (libcrypto)
 
 ```sh
 cmake -S . -B build -G Ninja

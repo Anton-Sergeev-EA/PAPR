@@ -6,7 +6,7 @@ PAPR は、互いに信頼関係のない二者が成果物と代金を交換す
 
 **C++20 の試作版です。エスクローをローカルでシミュレートします。実際の決済は行いません。**
 
-[`commit()` · `reveal()`](include/papr/papr.hpp) · [`bond()` · `settle()`](docs/escrow.md) · CMake ≥ 3.20 · Ninja · OpenSSL 3 (libcrypto)
+[`commit()` · `reveal()`](include/papr/papr.hpp) · [`bond()` · `settle()`](docs/escrow.md) · [`Receipt::issue()` · `verify_chain()`](docs/receipts.md) · CMake ≥ 3.20 · Ninja · OpenSSL 3 (libcrypto)
 
 ```sh
 cmake -S . -B build -G Ninja

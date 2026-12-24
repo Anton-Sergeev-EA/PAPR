@@ -6,7 +6,7 @@ PAPR — проект протокола обмена результатом р�
 
 **Прототип на C++20 с локальной моделью залогов и расчётов. Реальных платежей нет.**
 
-[`commit()` · `reveal()`](include/papr/papr.hpp) · [`bond()` · `settle()`](docs/escrow.md) · CMake ≥ 3.20 · Ninja · OpenSSL 3 (libcrypto)
+[`commit()` · `reveal()`](include/papr/papr.hpp) · [`bond()` · `settle()`](docs/escrow.md) · [`Receipt::issue()` · `verify_chain()`](docs/receipts.md) · CMake ≥ 3.20 · Ninja · OpenSSL 3 (libcrypto)
 
 ```sh
 cmake -S . -B build -G Ninja

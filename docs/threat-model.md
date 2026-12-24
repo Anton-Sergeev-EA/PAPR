@@ -26,7 +26,7 @@ over claims of prior work. Only the first has a check in this build.
 | Executor withholds delivery | Requester cannot verify anything | No delivery evidence | Require channel-verifiable delivery evidence before any timeout payout. Silence alone proves nothing. |
 | Requester disputes a valid result or goes silent | Wrongful forfeiture or stalled payout | Local verdicts cannot transfer funds | Require independently checkable evidence and a defined dispute window. Never penalize on a complaint alone. |
 | Third party delays channel access | Honest evidence arrives too late | No channel or clock is implemented | Specify finality, clock assumptions and an outage policy before funding. A partition can defeat deadlines. |
-| Counterparties collude or a thief copies a receipt | Invented or borrowed reputation | No receipt verification yet | Bind receipts to a result and require proof of holder control. Collusion and transferred keys remain unresolved. |
+| Counterparties collude or a thief copies a receipt | Invented or borrowed reputation | Single-issuer [signature checks](receipts.md) cannot detect copying or collusion | Bind receipts to a result and require proof of holder control. Collusion and transferred keys remain unresolved. |
 
 ## Economic limits
 

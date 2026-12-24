@@ -6,7 +6,7 @@ PAPR दो ऐसे पक्षों के बीच काम के प�
 
 **C++20 प्रोटोटाइप में स्थानीय एस्क्रो सिमुलेशन है। वास्तविक भुगतान नहीं होते।**
 
-[`commit()` · `reveal()`](include/papr/papr.hpp) · [`bond()` · `settle()`](docs/escrow.md) · CMake ≥ 3.20 · Ninja · OpenSSL 3 (libcrypto)
+[`commit()` · `reveal()`](include/papr/papr.hpp) · [`bond()` · `settle()`](docs/escrow.md) · [`Receipt::issue()` · `verify_chain()`](docs/receipts.md) · CMake ≥ 3.20 · Ninja · OpenSSL 3 (libcrypto)
 
 ```sh
 cmake -S . -B build -G Ninja

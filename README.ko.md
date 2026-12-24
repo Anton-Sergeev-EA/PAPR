@@ -6,7 +6,7 @@ PAPR은 서로 신뢰하지 않는 두 당사자가 작업 결과와 대금을 �
 
 **C++20 시제품으로 에스크로를 로컬에서 모의 실행합니다. 실제 결제는 지원하지 않습니다.**
 
-[`commit()` · `reveal()`](include/papr/papr.hpp) · [`bond()` · `settle()`](docs/escrow.md) · CMake ≥ 3.20 · Ninja · OpenSSL 3 (libcrypto)
+[`commit()` · `reveal()`](include/papr/papr.hpp) · [`bond()` · `settle()`](docs/escrow.md) · [`Receipt::issue()` · `verify_chain()`](docs/receipts.md) · CMake ≥ 3.20 · Ninja · OpenSSL 3 (libcrypto)
 
 ```sh
 cmake -S . -B build -G Ninja

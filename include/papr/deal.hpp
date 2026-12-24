@@ -28,6 +28,7 @@ class Deal final {
     std::optional<Terms> terms_;
     bool settled_ = false;
 
+    friend struct Receipt;
     friend BondStatus bond(Deal &, Terms, Time) noexcept;
     friend Settlement settle(Deal &, Time) noexcept;
     friend RevealStatus reveal(Deal &, Bytes, Time);
