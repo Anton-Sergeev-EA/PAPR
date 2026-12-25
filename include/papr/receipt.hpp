@@ -7,6 +7,11 @@ using HolderId = std::array<std::uint8_t, 32>;
 using Signature = std::array<std::uint8_t, 64>;
 
 struct Receipt {
+    using Record = std::array<std::uint8_t, 226>;
+    [[nodiscard]] Record encode() const noexcept;
+    // Decode checks framing only. Verify the chain before trusting any field.
+    [[nodiscard]] static std::optional<Receipt> decode(Bytes record) noexcept;
+
     DealId deal;
     Commitment result;
     HolderId holder;

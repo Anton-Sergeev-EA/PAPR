@@ -1,13 +1,39 @@
 #include "papr/papr.hpp"
 #include <memory>
+#include <numeric>
 #include <openssl/evp.h>
 #include <string_view>
+#include <vector>
 
 namespace {
 using namespace papr;
 using Key = std::unique_ptr<EVP_PKEY, decltype(&EVP_PKEY_free)>;
 Key generate() { return Key(EVP_PKEY_Q_keygen(nullptr, nullptr, "ED25519"), EVP_PKEY_free); }
 bool check(std::string_view test) {
+    if (test == "layout") {
+        Receipt::Record record{2, 224};
+        std::iota(record.begin() + 2, record.end(), 0);
+        auto r = Receipt::decode(record);
+        return r && r->deal.bytes.front() == 0 && r->result.digest.front() == 32 &&
+               r->holder.front() == 64 && r->previous.front() == 96 &&
+               r->signature.front() == 160 && r->signature.back() == 223 && r->encode() == record;
+    }
+    if (test == "malformed") {
+        Receipt::Record record{2, 224};
+        for (std::size_t n = 0; n < record.size(); ++n)
+            if (Receipt::decode(Bytes(record).first(n)))
+                return false;
+        std::vector<std::uint8_t> extra(record.begin(), record.end());
+        extra.push_back(0);
+        if (Receipt::decode(extra))
+            return false;
+        record[0] = 1;
+        if (Receipt::decode(record))
+            return false;
+        record[0] = 2;
+        record[1] = 223;
+        return !Receipt::decode(record);
+    }
     auto key = generate();
     if (!key)
         return false;
@@ -23,7 +49,11 @@ bool check(std::string_view test) {
     constexpr Deal::Time now{};
     constexpr auto end = Deal::Time::max();
     constexpr std::array<std::uint8_t, 2> data{42, 0};
-    Deal a({{1}}, commit({{1}}, data), end);
+    auto wire = commit({{1}}, data).encode();
+    auto expected = Commitment::decode(wire);
+    if (!expected)
+        return false;
+    Deal a({{1}}, *expected, end);
     Deal b({{2}}, commit({{2}}, data), end);
     if (bond(a, {10, 20}, now) != BondStatus::locked)
         return false;
@@ -43,6 +73,20 @@ bool check(std::string_view test) {
     auto second =
         Receipt::issue(test == "duplicate" ? a : b, holder, *key, first.signature).value();
     std::array chain{first, second};
+    if (test == "transport" || test == "altered") {
+        auto left = chain[0].encode();
+        auto right = chain[1].encode();
+        if (test == "altered")
+            right[34] ^= 1;
+        auto a_record = Receipt::decode(left);
+        auto b_record = Receipt::decode(right);
+        if (!a_record || !b_record)
+            return false;
+        left.fill(0);
+        right.fill(0);
+        const std::array received{*a_record, *b_record};
+        return verify_chain(received, holder, *pub) == (test == "transport");
+    }
     if (test == "valid")
         return verify_chain(chain, holder, *pub);
     if (test == "empty")

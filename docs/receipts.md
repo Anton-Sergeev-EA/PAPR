@@ -33,7 +33,7 @@ padding, hex conversion or an additional application hash.
 | 81 | 32 | Holder ID chosen by the application |
 | 113 | 64 | Previous signature, all zeros for the first receipt |
 
-The detached signature is 64 bytes. The in-memory C++ object is not a wire format.
+The detached signature is 64 bytes. Use the [binary receipt format](wire-format.md) for storage or transport.
 
 ## Limits
 
