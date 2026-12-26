@@ -65,4 +65,10 @@ bool verify_chain(std::span<const Receipt> receipts, const HolderId &holder, EVP
     }
     return true;
 }
+
+bool verify_chain(std::span<const Receipt> receipts, const HolderId &holder, EVP_PKEY &issuer,
+                  const Signature &expected_head) {
+    return !receipts.empty() && receipts.back().signature == expected_head &&
+           verify_chain(receipts, holder, issuer);
+}
 } // namespace papr

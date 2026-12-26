@@ -27,4 +27,8 @@ struct Receipt {
 // The caller pins the issuer and holder independently of the presented receipts.
 [[nodiscard]] bool verify_chain(std::span<const Receipt> receipts, const HolderId &holder,
                                 EVP_PKEY &issuer);
+
+// Require the exact history ending at an independently trusted signature.
+[[nodiscard]] bool verify_chain(std::span<const Receipt> receipts, const HolderId &holder,
+                                EVP_PKEY &issuer, const Signature &expected_head);
 } // namespace papr

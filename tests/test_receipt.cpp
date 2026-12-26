@@ -73,6 +73,32 @@ bool check(std::string_view test) {
     auto second =
         Receipt::issue(test == "duplicate" ? a : b, holder, *key, first.signature).value();
     std::array chain{first, second};
+    if (test == "pinned")
+        return verify_chain(chain, holder, *pub, second.signature);
+    if (test == "prefix") {
+        const auto prefix = std::span(chain).first(1);
+        return verify_chain(prefix, holder, *pub) &&
+               !verify_chain(prefix, holder, *pub, second.signature);
+    }
+    if (test == "stale_head")
+        return !verify_chain(chain, holder, *pub, first.signature);
+    if (test == "pinned_empty")
+        return !verify_chain({}, holder, *pub, Signature{});
+    if (test == "pinned_modified") {
+        chain.front().result.digest[0] ^= 1;
+        return !verify_chain(chain, holder, *pub, second.signature);
+    }
+    if (test == "fork") {
+        const DealId alternate{{3}};
+        Deal c(alternate, commit(alternate, data), end);
+        if (bond(c, {10, 20}, now) != BondStatus::locked ||
+            reveal(c, data, now) != RevealStatus::accepted ||
+            !std::holds_alternative<Allocation>(settle(c, now)))
+            return false;
+        chain.back() = Receipt::issue(c, holder, *key, first.signature).value();
+        return verify_chain(chain, holder, *pub) &&
+               !verify_chain(chain, holder, *pub, second.signature);
+    }
     if (test == "transport" || test == "altered") {
         auto left = chain[0].encode();
         auto right = chain[1].encode();

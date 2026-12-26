@@ -35,13 +35,30 @@ padding, hex conversion or an additional application hash.
 
 The detached signature is 64 bytes. Use the [binary receipt format](wire-format.md) for storage or transport.
 
+## Checking a known history
+
+Use `verify_chain(receipts, holder, issuer, expected_head)` when the application
+has independently retained the final 64-byte signature for this issuer and
+holder. The chain must be nonempty, end at that exact signature and pass
+all checks of the three-argument form. Never take the expected signature
+from the history currently being checked.
+
+For example, after accepting A → B, save B's signature in trusted storage.
+A alone and a separately signed A → C can both pass the three-argument
+check. Neither passes with B as the expected head. A → B → C also fails
+that exact check. To accept an extension, verify the full new history and
+confirm that B's signature is at the previously recorded position before
+updating the stored length and signature together.
+
+The library does not persist checkpoints or discover newer receipts.
+Restoring an old checkpoint can make an old history appear current.
+
 ## Limits
 
 A valid chain covers one issuer and one holder. A copied chain can still verify.
 The holder ID does not prove control of a key. Issuance can be repeated and
 does not validate the preceding history. Forks and valid prefixes are possible.
-Compare the final signature with a separately retained trusted head when
-completeness matters. Limit the number of records before verification.
+Limit the number of records before verification.
 
 The issuer can create a local deal without doing real work. Signatures alone
 cannot establish payment, quality, independent counterparties or honest conduct.
